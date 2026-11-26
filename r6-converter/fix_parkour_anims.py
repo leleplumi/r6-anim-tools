@@ -216,7 +216,32 @@ def build_athletic_jump_and_dive():
         "keyframes": dive_kfs,
     }
     (ANIM_DIR / "parkour_dive.json").write_text(json.dumps(dive_out, indent=2), encoding="utf-8")
-    print("Generated corrected parkour_jump_l, parkour_jump_r, and parkour_dive")
+
+    # 3. Clean Parkour Step-Vault (athletic 1-block hurdle with upright chest & forward knee drive — zero crooked leg twist!)
+    vault_specs = [
+        (0, (-6, 0, 0), (16, 0, 0), (-36, 0, 10), (28, 0, -10), (-58, 0, 3), (32, 0, -3), 1.04, 0.04),
+        (2, (-2, 0, 0), (20, 4, 0), (-48, 0, 12), (34, 0, -12), (-68, 0, 4), (18, 0, -4), 1.14, 0.05),
+        (5, (2, 0, 0), (14, 2, 0), (-22, 0, 10), (-42, 0, -10), (-18, 0, 3), (-44, 0, -3), 1.12, 0.04),
+        (7, (0, 0, 0), (6, 0, 0), (-12, 0, 6), (-14, 0, -6), (-10, 0, 2), (8, 0, -2), 1.06, 0.01),
+    ]
+    vault_kfs = []
+    for t, h, tr, la, ra, ll, rl, ty, tz in vault_specs:
+        vault_kfs.append({
+            "tick": t,
+            "interpolation_duration": 1,
+            "parts": make_articulated_pose(h, tr, la, ra, ll, rl, torso_y=ty, torso_lean_offset_z=tz),
+        })
+    vault_out = {
+        "format": "horizon_r6_anim_v1",
+        "name": "parkour_vault",
+        "loop": False,
+        "duration_ticks": 7,
+        "stud_to_block": 0.3515625,
+        "footstep_ticks": [],
+        "keyframes": vault_kfs,
+    }
+    (ANIM_DIR / "parkour_vault.json").write_text(json.dumps(vault_out, indent=2), encoding="utf-8")
+    print("Generated clean parkour_vault, parkour_jump_l, parkour_jump_r, and parkour_dive")
 
 
 if __name__ == "__main__":
