@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.exe
+*.jar
+*.mcpack
+.DS_Store
+Thumbs.db
